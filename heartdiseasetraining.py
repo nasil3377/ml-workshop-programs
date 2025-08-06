@@ -16,9 +16,6 @@ x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2)
 model= ng.KNeighborsClassifier(n_neighbors=10)
 model.fit(x_train, y_train)
 
-print("training has been completed")
-
-joblib.dump(model, "heartdisease_model.pkl")
 test_result=model.predict(x_test)
 print("MSE:", mean_squared_error,(y_test ,test_result))
 print("RMSE",math.sqrt(mean_squared_error(y_test, test_result)))
